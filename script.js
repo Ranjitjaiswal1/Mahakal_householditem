@@ -112,9 +112,51 @@ document.getElementById("callButton").addEventListener("click", function () {
     }
 });
 const hamburger = document.getElementById("hamburger");
-const navLinks = document.getElementById("nav-links");
+const navLinks = document.querySelector(".nav-links");
 
+// Add click event to toggle menu
 hamburger.addEventListener("click", () => {
-    navLinks.classList.toggle("active");
+    navLinks.classList.toggle("show");
 });
+
+// Elements
+
+// Toggle menu when hamburger clicked
+hamburger.addEventListener('click', (e) => {
+    e.stopPropagation();           // prevent the click from bubbling to document
+    navLinks.classList.toggle('show');
+});
+
+// Close menu when any nav link is clicked (improves UX)
+navLinks.addEventListener('click', (e) => {
+    const target = e.target;
+    if (target.tagName === 'A') {
+        navLinks.classList.remove('show');
+    }
+});
+
+// Close menu when clicking/tapping anywhere outside the nav
+const closeIfOutside = (e) => {
+    // if menu not open, nothing to do
+    if (!navLinks.classList.contains('show')) return;
+
+    // If click/touch is inside the nav, do nothing
+    if (nav.contains(e.target)) return;
+
+    // Otherwise close menu
+    navLinks.classList.remove('show');
+};
+
+// Listen for mouse clicks and touch events
+document.addEventListener('click', closeIfOutside);
+document.addEventListener('touchstart', closeIfOutside);
+
+// Close on Escape key
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navLinks.classList.contains('show')) {
+        navLinks.classList.remove('show');
+    }
+});
+
+
 
